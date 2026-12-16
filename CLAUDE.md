@@ -6,7 +6,8 @@ una setta (la Confraternita del Fondale) ne prende il controllo. La protagonista
 Elena Ferri, fotoreporter, deve sopravvivere, svelare il rituale e fuggire mentre la nave affonda.
 
 Obiettivo: gioco completo di 3–4 ore, pubblicato su Steam (Windows).
-Il documento di design completo è il GDD: questo file ne riassume le regole operative.
+Il documento di design completo è in `docs/GDD.md`: leggilo prima di iniziare una nuova milestone.
+Questo file ne riassume le regole operative. I concept visivi sono in `docs/concept/`.
 
 ## Ruoli
 
