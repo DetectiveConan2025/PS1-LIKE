@@ -60,6 +60,9 @@ def main() -> None:
     subprocess.run(["git", "config", "filter.nobeckett.clean",
                     python + " tools/git_filter_nobeckett.py"], cwd=progetto, check=True)
     subprocess.run(["git", "config", "filter.nobeckett.smudge", "cat"], cwd=progetto, check=True)
+    # obbligatorio: se il filtro non parte (es. Python mancante) Git blocca il commit
+    # invece di salvare project.godot con le righe di Beckett
+    subprocess.run(["git", "config", "filter.nobeckett.required", "true"], cwd=progetto, check=True)
     print("esclusioni e filtro Git configurati")
 
     pg = progetto / "project.godot"
