@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/psx_lit.gdshader" id="1_0k8b7"]
+[ext_resource type="Texture2D" path="res://assets/textures/env/porta_cabina.png" id="2_ml33p"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_0k8b7")
+shader_parameter/albedo_color = Color(0.75, 0.42, 0.38, 1)
+shader_parameter/albedo_texture = ExtResource("2_ml33p")
+shader_parameter/use_texture = true
+shader_parameter/triplanar = false
+shader_parameter/triplanar_tile_meters = 1.0
+shader_parameter/uv_scale = null
+shader_parameter/snap_resolution = null
+shader_parameter/snap_strength = null
+shader_parameter/affine_strength = null
+shader_parameter/emission_color = null
+shader_parameter/emission_energy = null
+shader_parameter/roughness_value = null

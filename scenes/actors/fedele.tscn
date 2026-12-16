@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/enemy_fedele.gd" id="1_mrblh"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/fedele.glb" id="2_55jil"]
+[ext_resource type="Script" path="res://scripts/actors/hitbox.gd" id="3_3c2yc"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_58eh2"]
+radius = 0.3
+height = 1.75
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yxcip"]
+size = Vector3(0.32, 0.32, 0.32)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bwcc4"]
+size = Vector3(0.55, 0.62, 0.38)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6r4gb"]
+size = Vector3(0.5, 0.84, 0.34)
+
+[sub_resource type="Gradient" id="Gradient_laqsi"]
+colors = PackedColorArray(0, 0, 0, 0.75, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ydyrc"]
+gradient = SubResource("Gradient_laqsi")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="Fedele" type="CharacterBody3D" unique_id=1131533765]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_mrblh")
+
+[node name="Collisione" type="CollisionShape3D" parent="." unique_id=836682752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CapsuleShape3D_58eh2")
+
+[node name="Modello" type="Node3D" parent="." unique_id=1566319727]
+
+[node name="Mesh" type="Node3D" parent="Modello" unique_id=779035621 instance=ExtResource("2_55jil")]
+transform = Transform3D(-1.0470588, 0, -9.153679e-08, 0, 1.0470588, 0, 9.153679e-08, 0, -1.0470588, 6.240957e-08, 0, -5.456018e-15)
+
+[node name="HitTesta" type="Area3D" parent="." unique_id=886290148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+script = ExtResource("3_3c2yc")
+zone = "testa"
+damage_multiplier = 2.5
+
+[node name="Forma" type="CollisionShape3D" parent="HitTesta" unique_id=1265550897]
+shape = SubResource("BoxShape3D_yxcip")
+
+[node name="HitCorpo" type="Area3D" parent="." unique_id=783271361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+script = ExtResource("3_3c2yc")
+
+[node name="Forma" type="CollisionShape3D" parent="HitCorpo" unique_id=979382048]
+shape = SubResource("BoxShape3D_bwcc4")
+
+[node name="HitGambe" type="Area3D" parent="." unique_id=1063842634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+script = ExtResource("3_3c2yc")
+zone = "gambe"
+damage_multiplier = 0.7
+
+[node name="Forma" type="CollisionShape3D" parent="HitGambe" unique_id=376706783]
+shape = SubResource("BoxShape3D_6r4gb")
+
+[node name="OmbraBlob" type="Decal" parent="." unique_id=1477149495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+size = Vector3(0.8, 0.6, 0.8)
+texture_albedo = SubResource("GradientTexture2D_ydyrc")
+cull_mask = 1

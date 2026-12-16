@@ -1,0 +1,836 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/room.gd" id="1_qhp4j"]
+[ext_resource type="Environment" path="res://assets/ambiente_nave.tres" id="2_al2ho"]
+[ext_resource type="Material" path="res://assets/materials/pavimento_linoleum.tres" id="3_45jj3"]
+[ext_resource type="Material" path="res://assets/materials/soffitto_pannelli.tres" id="4_bhbc6"]
+[ext_resource type="Material" path="res://assets/materials/parete_bianco_sporco.tres" id="5_077gh"]
+[ext_resource type="Material" path="res://assets/materials/metallo_ruggine.tres" id="6_iclrs"]
+[ext_resource type="Material" path="res://assets/materials/tubi.tres" id="7_0p3af"]
+[ext_resource type="Material" path="res://assets/materials/porta_cabina.tres" id="8_blf3p"]
+[ext_resource type="Material" path="res://assets/materials/ottone.tres" id="9_55tkl"]
+[ext_resource type="Script" path="res://scripts/world/door.gd" id="10_e4c1l"]
+[ext_resource type="Material" path="res://assets/materials/porta_paratia.tres" id="11_k1mc8"]
+[ext_resource type="Shader" path="res://assets/shaders/psx_lit.gdshader" id="12_ufi7l"]
+[ext_resource type="Script" path="res://scripts/world/flicker_light.gd" id="13_hxtgf"]
+[ext_resource type="Script" path="res://scripts/world/alarm_light.gd" id="14_ao2gf"]
+[ext_resource type="Material" path="res://assets/materials/lampeggiante.tres" id="15_r3s51"]
+[ext_resource type="Material" path="res://assets/materials/valigia.tres" id="16_mtu2p"]
+[ext_resource type="Material" path="res://assets/materials/acqua_pozza.tres" id="17_vsscg"]
+[ext_resource type="Material" path="res://assets/materials/estintore.tres" id="18_mrd04"]
+[ext_resource type="Material" path="res://assets/materials/carta.tres" id="19_pwh2x"]
+[ext_resource type="Script" path="res://scripts/world/pickup.gd" id="20_2imr3"]
+[ext_resource type="PackedScene" path="res://scenes/actors/elena.tscn" id="21_nv4mi"]
+[ext_resource type="Script" path="res://scripts/actors/player.gd" id="22_yoqb7"]
+[ext_resource type="PackedScene" path="res://scenes/actors/fedele.tscn" id="23_tgecd"]
+[ext_resource type="Script" path="res://scripts/actors/enemy_fedele.gd" id="24_xojt5"]
+[ext_resource type="Script" path="res://scripts/world/fixed_camera_zone.gd" id="25_wf4bx"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_tq6kq"]
+size = Vector2(0.9, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mrghx"]
+size = Vector3(1, 2, 0.8)
+
+[sub_resource type="QuadMesh" id="QuadMesh_i0g68"]
+size = Vector2(0.9, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m5awi"]
+size = Vector3(1, 2, 0.8)
+
+[sub_resource type="QuadMesh" id="QuadMesh_cc1iq"]
+size = Vector2(0.9, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x3bjs"]
+size = Vector3(1, 2, 0.8)
+
+[sub_resource type="QuadMesh" id="QuadMesh_wcxup"]
+size = Vector2(0.9, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vumt8"]
+size = Vector3(1, 2, 0.8)
+
+[sub_resource type="QuadMesh" id="QuadMesh_7g24s"]
+size = Vector2(0.9, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hnjob"]
+size = Vector3(1, 2, 0.8)
+
+[sub_resource type="QuadMesh" id="QuadMesh_nl1bf"]
+size = Vector2(0.9, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8h6hu"]
+size = Vector3(1, 2, 0.8)
+
+[sub_resource type="QuadMesh" id="QuadMesh_0qbf0"]
+size = Vector2(0.9, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1hfpn"]
+size = Vector3(1, 2, 0.8)
+
+[sub_resource type="QuadMesh" id="QuadMesh_d7oa3"]
+size = Vector2(0.9, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m4f8p"]
+size = Vector3(1, 2, 0.8)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ccl3y"]
+size = Vector2(1, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yibv2"]
+size = Vector3(1.2, 2, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ophyh"]
+size = Vector3(1.2, 2, 0.8)
+
+[sub_resource type="QuadMesh" id="QuadMesh_c722r"]
+size = Vector2(1, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5x6ex"]
+render_priority = 0
+shader = ExtResource("12_ufi7l")
+shader_parameter/albedo_color = Color(0.9, 1, 0.92, 1)
+shader_parameter/use_texture = false
+shader_parameter/triplanar = null
+shader_parameter/triplanar_tile_meters = null
+shader_parameter/uv_scale = null
+shader_parameter/snap_resolution = null
+shader_parameter/snap_strength = null
+shader_parameter/affine_strength = null
+shader_parameter/emission_color = Color(0.85, 1, 0.9, 1)
+shader_parameter/emission_energy = 3.0
+shader_parameter/roughness_value = null
+
+[sub_resource type="BoxMesh" id="BoxMesh_t140u"]
+size = Vector3(0.12, 0.04, 1.15)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p7o3v"]
+render_priority = 0
+shader = ExtResource("12_ufi7l")
+shader_parameter/albedo_color = Color(0.9, 1, 0.92, 1)
+shader_parameter/use_texture = false
+shader_parameter/triplanar = null
+shader_parameter/triplanar_tile_meters = null
+shader_parameter/uv_scale = null
+shader_parameter/snap_resolution = null
+shader_parameter/snap_strength = null
+shader_parameter/affine_strength = null
+shader_parameter/emission_color = Color(0.85, 1, 0.9, 1)
+shader_parameter/emission_energy = 3.0
+shader_parameter/roughness_value = null
+
+[sub_resource type="BoxMesh" id="BoxMesh_kpvvy"]
+size = Vector3(0.12, 0.04, 1.15)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jsd1b"]
+render_priority = 0
+shader = ExtResource("12_ufi7l")
+shader_parameter/albedo_color = Color(0.9, 1, 0.92, 1)
+shader_parameter/use_texture = false
+shader_parameter/triplanar = null
+shader_parameter/triplanar_tile_meters = null
+shader_parameter/uv_scale = null
+shader_parameter/snap_resolution = null
+shader_parameter/snap_strength = null
+shader_parameter/affine_strength = null
+shader_parameter/emission_color = Color(0.85, 1, 0.9, 1)
+shader_parameter/emission_energy = 3.0
+shader_parameter/roughness_value = null
+
+[sub_resource type="BoxMesh" id="BoxMesh_sye71"]
+size = Vector3(0.12, 0.04, 1.15)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_00c1f"]
+top_radius = 0.75
+bottom_radius = 0.75
+height = 0.005
+radial_segments = 10
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w8a4e"]
+size = Vector3(0.8, 0.6, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ek6hb"]
+size = Vector3(0.8, 0.6, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a3q00"]
+size = Vector3(2.4, 2.4, 6.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b48t2"]
+size = Vector3(2.4, 2.4, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rl6bq"]
+size = Vector3(2.4, 2.4, 6.2)
+
+[node name="P4CorridoioCabine" type="Node3D" unique_id=1148947669 node_paths=PackedStringArray("default_camera")]
+script = ExtResource("1_qhp4j")
+default_camera = NodePath("Telecamere/CamIngresso")
+
+[node name="Ambiente" type="WorldEnvironment" parent="." unique_id=859271368]
+environment = ExtResource("2_al2ho")
+
+[node name="Geometria" type="Node3D" parent="." unique_id=1435968547]
+
+[node name="Pavimento" type="CSGBox3D" parent="Geometria" unique_id=2061488875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -9)
+use_collision = true
+collision_mask = 0
+size = Vector3(2.8, 0.2, 18.4)
+material = ExtResource("3_45jj3")
+
+[node name="Soffitto" type="CSGBox3D" parent="Geometria" unique_id=818778828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, -9)
+use_collision = true
+collision_mask = 0
+size = Vector3(2.8, 0.2, 18.4)
+material = ExtResource("4_bhbc6")
+
+[node name="PareteSinistra" type="CSGBox3D" parent="Geometria" unique_id=1417595472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.25, -9)
+use_collision = true
+collision_mask = 0
+size = Vector3(0.2, 2.5, 18.4)
+material = ExtResource("5_077gh")
+
+[node name="PareteDestra" type="CSGBox3D" parent="Geometria" unique_id=1165710112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.25, -9)
+use_collision = true
+collision_mask = 0
+size = Vector3(0.2, 2.5, 18.4)
+material = ExtResource("5_077gh")
+
+[node name="PareteInizio" type="CSGBox3D" parent="Geometria" unique_id=770822129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0.1)
+use_collision = true
+collision_mask = 0
+size = Vector3(2.4, 2.5, 0.2)
+material = ExtResource("5_077gh")
+
+[node name="PareteFondo" type="CSGBox3D" parent="Geometria" unique_id=1121048651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -18.1)
+use_collision = true
+collision_mask = 0
+size = Vector3(2.4, 2.5, 0.2)
+material = ExtResource("6_iclrs")
+
+[node name="ZoccoloSx" type="CSGBox3D" parent="Geometria" unique_id=833892699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.19, 0.12, -9)
+collision_mask = 0
+size = Vector3(0.04, 0.24, 18)
+material = ExtResource("6_iclrs")
+
+[node name="ZoccoloDx" type="CSGBox3D" parent="Geometria" unique_id=52230152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.19, 0.12, -9)
+collision_mask = 0
+size = Vector3(0.04, 0.24, 18)
+material = ExtResource("6_iclrs")
+
+[node name="Tubo1" type="CSGCylinder3D" parent="Geometria" unique_id=2011587026]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.38, 2.4, -9)
+radius = 0.07
+height = 18.0
+material = ExtResource("7_0p3af")
+
+[node name="Tubo2" type="CSGCylinder3D" parent="Geometria" unique_id=966337505]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.55, 2.42, -9)
+radius = 0.045
+height = 18.0
+material = ExtResource("7_0p3af")
+
+[node name="Tubo3" type="CSGCylinder3D" parent="Geometria" unique_id=394398049]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.42, 2.42, -9)
+radius = 0.05
+height = 18.0
+material = ExtResource("6_iclrs")
+
+[node name="CostolaSx1" type="CSGBox3D" parent="Geometria" unique_id=1730375493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.16, 1.25, -3)
+collision_mask = 0
+size = Vector3(0.08, 2.5, 0.14)
+material = ExtResource("5_077gh")
+
+[node name="CostolaDx1" type="CSGBox3D" parent="Geometria" unique_id=1738604869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.16, 1.25, -3)
+collision_mask = 0
+size = Vector3(0.08, 2.5, 0.14)
+material = ExtResource("5_077gh")
+
+[node name="CostolaSoffitto1" type="CSGBox3D" parent="Geometria" unique_id=1369260043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.46, -3)
+collision_mask = 0
+size = Vector3(2.4, 0.08, 0.14)
+material = ExtResource("5_077gh")
+
+[node name="CostolaSx2" type="CSGBox3D" parent="Geometria" unique_id=164019351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.16, 1.25, -6)
+collision_mask = 0
+size = Vector3(0.08, 2.5, 0.14)
+material = ExtResource("5_077gh")
+
+[node name="CostolaDx2" type="CSGBox3D" parent="Geometria" unique_id=1971891543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.16, 1.25, -6)
+collision_mask = 0
+size = Vector3(0.08, 2.5, 0.14)
+material = ExtResource("5_077gh")
+
+[node name="CostolaSoffitto2" type="CSGBox3D" parent="Geometria" unique_id=633910372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.46, -6)
+collision_mask = 0
+size = Vector3(2.4, 0.08, 0.14)
+material = ExtResource("5_077gh")
+
+[node name="CostolaSx3" type="CSGBox3D" parent="Geometria" unique_id=1654523713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.16, 1.25, -9)
+collision_mask = 0
+size = Vector3(0.08, 2.5, 0.14)
+material = ExtResource("5_077gh")
+
+[node name="CostolaDx3" type="CSGBox3D" parent="Geometria" unique_id=643816586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.16, 1.25, -9)
+collision_mask = 0
+size = Vector3(0.08, 2.5, 0.14)
+material = ExtResource("5_077gh")
+
+[node name="CostolaSoffitto3" type="CSGBox3D" parent="Geometria" unique_id=1095961010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.46, -9)
+collision_mask = 0
+size = Vector3(2.4, 0.08, 0.14)
+material = ExtResource("5_077gh")
+
+[node name="CostolaSx4" type="CSGBox3D" parent="Geometria" unique_id=1879341370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.16, 1.25, -12)
+collision_mask = 0
+size = Vector3(0.08, 2.5, 0.14)
+material = ExtResource("5_077gh")
+
+[node name="CostolaDx4" type="CSGBox3D" parent="Geometria" unique_id=100897772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.16, 1.25, -12)
+collision_mask = 0
+size = Vector3(0.08, 2.5, 0.14)
+material = ExtResource("5_077gh")
+
+[node name="CostolaSoffitto4" type="CSGBox3D" parent="Geometria" unique_id=1120759880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.46, -12)
+collision_mask = 0
+size = Vector3(2.4, 0.08, 0.14)
+material = ExtResource("5_077gh")
+
+[node name="CostolaSx5" type="CSGBox3D" parent="Geometria" unique_id=450033314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.16, 1.25, -15)
+collision_mask = 0
+size = Vector3(0.08, 2.5, 0.14)
+material = ExtResource("5_077gh")
+
+[node name="CostolaDx5" type="CSGBox3D" parent="Geometria" unique_id=1293496640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.16, 1.25, -15)
+collision_mask = 0
+size = Vector3(0.08, 2.5, 0.14)
+material = ExtResource("5_077gh")
+
+[node name="CostolaSoffitto5" type="CSGBox3D" parent="Geometria" unique_id=160831979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.46, -15)
+collision_mask = 0
+size = Vector3(2.4, 0.08, 0.14)
+material = ExtResource("5_077gh")
+
+[node name="Porte" type="Node3D" parent="." unique_id=562540522]
+
+[node name="Cabina412" type="Node3D" parent="Porte" unique_id=500977450]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.195, 0, -1.5)
+
+[node name="Porta" type="MeshInstance3D" parent="Porte/Cabina412" unique_id=1965085531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = ExtResource("8_blf3p")
+mesh = SubResource("QuadMesh_tq6kq")
+
+[node name="Telaio" type="CSGBox3D" parent="Porte/Cabina412" unique_id=1929649288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0.01)
+collision_mask = 0
+size = Vector3(1.05, 0.1, 0.04)
+material = ExtResource("6_iclrs")
+
+[node name="Targhetta" type="CSGBox3D" parent="Porte/Cabina412" unique_id=365035156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0.02)
+collision_mask = 0
+size = Vector3(0.18, 0.07, 0.01)
+material = ExtResource("9_55tkl")
+
+[node name="Interazione" type="Area3D" parent="Porte/Cabina412" unique_id=1299585825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.45)
+script = ExtResource("10_e4c1l")
+target_scene = "res://scenes/rooms/p4_cabina_elena.tscn"
+target_spawn = "Arrivo_DaCorridoio"
+
+[node name="Forma" type="CollisionShape3D" parent="Porte/Cabina412/Interazione" unique_id=723506669]
+shape = SubResource("BoxShape3D_mrghx")
+
+[node name="Cabina411" type="Node3D" parent="Porte" unique_id=601027778]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.195, 0, -3.5)
+
+[node name="Porta" type="MeshInstance3D" parent="Porte/Cabina411" unique_id=878253739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = ExtResource("8_blf3p")
+mesh = SubResource("QuadMesh_i0g68")
+
+[node name="Telaio" type="CSGBox3D" parent="Porte/Cabina411" unique_id=1978024118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0.01)
+collision_mask = 0
+size = Vector3(1.05, 0.1, 0.04)
+material = ExtResource("6_iclrs")
+
+[node name="Targhetta" type="CSGBox3D" parent="Porte/Cabina411" unique_id=1794081503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0.02)
+collision_mask = 0
+size = Vector3(0.18, 0.07, 0.01)
+material = ExtResource("9_55tkl")
+
+[node name="Interazione" type="Area3D" parent="Porte/Cabina411" unique_id=201910674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.45)
+script = ExtResource("10_e4c1l")
+locked = true
+locked_message = "Cabina 411. È chiusa a chiave. Dall'interno non arriva nessun rumore."
+
+[node name="Forma" type="CollisionShape3D" parent="Porte/Cabina411/Interazione" unique_id=1569975361]
+shape = SubResource("BoxShape3D_m5awi")
+
+[node name="Cabina410" type="Node3D" parent="Porte" unique_id=1058945332]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.195, 0, -5.5)
+
+[node name="Porta" type="MeshInstance3D" parent="Porte/Cabina410" unique_id=1885647170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = ExtResource("8_blf3p")
+mesh = SubResource("QuadMesh_cc1iq")
+
+[node name="Telaio" type="CSGBox3D" parent="Porte/Cabina410" unique_id=1806812868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0.01)
+collision_mask = 0
+size = Vector3(1.05, 0.1, 0.04)
+material = ExtResource("6_iclrs")
+
+[node name="Targhetta" type="CSGBox3D" parent="Porte/Cabina410" unique_id=978176590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0.02)
+collision_mask = 0
+size = Vector3(0.18, 0.07, 0.01)
+material = ExtResource("9_55tkl")
+
+[node name="Interazione" type="Area3D" parent="Porte/Cabina410" unique_id=1043250073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.45)
+script = ExtResource("10_e4c1l")
+locked = true
+locked_message = "Cabina 410. È chiusa a chiave. Dall'interno non arriva nessun rumore."
+
+[node name="Forma" type="CollisionShape3D" parent="Porte/Cabina410/Interazione" unique_id=1728866780]
+shape = SubResource("BoxShape3D_x3bjs")
+
+[node name="Cabina409" type="Node3D" parent="Porte" unique_id=1286280412]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.195, 0, -7.5)
+
+[node name="Porta" type="MeshInstance3D" parent="Porte/Cabina409" unique_id=1830154089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = ExtResource("8_blf3p")
+mesh = SubResource("QuadMesh_wcxup")
+
+[node name="Telaio" type="CSGBox3D" parent="Porte/Cabina409" unique_id=1469834377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0.01)
+collision_mask = 0
+size = Vector3(1.05, 0.1, 0.04)
+material = ExtResource("6_iclrs")
+
+[node name="Targhetta" type="CSGBox3D" parent="Porte/Cabina409" unique_id=1461426672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0.02)
+collision_mask = 0
+size = Vector3(0.18, 0.07, 0.01)
+material = ExtResource("9_55tkl")
+
+[node name="Interazione" type="Area3D" parent="Porte/Cabina409" unique_id=698786051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.45)
+script = ExtResource("10_e4c1l")
+locked = true
+locked_message = "Cabina 409. È chiusa a chiave. Dall'interno non arriva nessun rumore."
+
+[node name="Forma" type="CollisionShape3D" parent="Porte/Cabina409/Interazione" unique_id=924001995]
+shape = SubResource("BoxShape3D_vumt8")
+
+[node name="Cabina408" type="Node3D" parent="Porte" unique_id=1756997315]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.195, 0, -9.5)
+
+[node name="Porta" type="MeshInstance3D" parent="Porte/Cabina408" unique_id=286227104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = ExtResource("8_blf3p")
+mesh = SubResource("QuadMesh_7g24s")
+
+[node name="Telaio" type="CSGBox3D" parent="Porte/Cabina408" unique_id=704800219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0.01)
+collision_mask = 0
+size = Vector3(1.05, 0.1, 0.04)
+material = ExtResource("6_iclrs")
+
+[node name="Targhetta" type="CSGBox3D" parent="Porte/Cabina408" unique_id=934664511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0.02)
+collision_mask = 0
+size = Vector3(0.18, 0.07, 0.01)
+material = ExtResource("9_55tkl")
+
+[node name="Interazione" type="Area3D" parent="Porte/Cabina408" unique_id=377342050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.45)
+script = ExtResource("10_e4c1l")
+locked = true
+locked_message = "Cabina 408. È chiusa a chiave. Dall'interno non arriva nessun rumore."
+
+[node name="Forma" type="CollisionShape3D" parent="Porte/Cabina408/Interazione" unique_id=1856443496]
+shape = SubResource("BoxShape3D_hnjob")
+
+[node name="Cabina407" type="Node3D" parent="Porte" unique_id=1123198238]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.195, 0, -11.5)
+
+[node name="Porta" type="MeshInstance3D" parent="Porte/Cabina407" unique_id=1030471337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = ExtResource("8_blf3p")
+mesh = SubResource("QuadMesh_nl1bf")
+
+[node name="Telaio" type="CSGBox3D" parent="Porte/Cabina407" unique_id=671143327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0.01)
+collision_mask = 0
+size = Vector3(1.05, 0.1, 0.04)
+material = ExtResource("6_iclrs")
+
+[node name="Targhetta" type="CSGBox3D" parent="Porte/Cabina407" unique_id=1981042548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0.02)
+collision_mask = 0
+size = Vector3(0.18, 0.07, 0.01)
+material = ExtResource("9_55tkl")
+
+[node name="Interazione" type="Area3D" parent="Porte/Cabina407" unique_id=854725461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.45)
+script = ExtResource("10_e4c1l")
+locked = true
+locked_message = "Cabina 407. È chiusa a chiave. Dall'interno non arriva nessun rumore."
+
+[node name="Forma" type="CollisionShape3D" parent="Porte/Cabina407/Interazione" unique_id=2030181540]
+shape = SubResource("BoxShape3D_8h6hu")
+
+[node name="Cabina406" type="Node3D" parent="Porte" unique_id=2077393268]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.195, 0, -13.5)
+
+[node name="Porta" type="MeshInstance3D" parent="Porte/Cabina406" unique_id=153553278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = ExtResource("8_blf3p")
+mesh = SubResource("QuadMesh_0qbf0")
+
+[node name="Telaio" type="CSGBox3D" parent="Porte/Cabina406" unique_id=659904629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0.01)
+collision_mask = 0
+size = Vector3(1.05, 0.1, 0.04)
+material = ExtResource("6_iclrs")
+
+[node name="Targhetta" type="CSGBox3D" parent="Porte/Cabina406" unique_id=2005430408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0.02)
+collision_mask = 0
+size = Vector3(0.18, 0.07, 0.01)
+material = ExtResource("9_55tkl")
+
+[node name="Interazione" type="Area3D" parent="Porte/Cabina406" unique_id=1291851436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.45)
+script = ExtResource("10_e4c1l")
+locked = true
+locked_message = "Cabina 406. È chiusa a chiave. Dall'interno non arriva nessun rumore."
+
+[node name="Forma" type="CollisionShape3D" parent="Porte/Cabina406/Interazione" unique_id=1565699535]
+shape = SubResource("BoxShape3D_1hfpn")
+
+[node name="Cabina405" type="Node3D" parent="Porte" unique_id=1822429095]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.195, 0, -15.5)
+
+[node name="Porta" type="MeshInstance3D" parent="Porte/Cabina405" unique_id=2098028506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = ExtResource("8_blf3p")
+mesh = SubResource("QuadMesh_d7oa3")
+
+[node name="Telaio" type="CSGBox3D" parent="Porte/Cabina405" unique_id=1203904304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0.01)
+collision_mask = 0
+size = Vector3(1.05, 0.1, 0.04)
+material = ExtResource("6_iclrs")
+
+[node name="Targhetta" type="CSGBox3D" parent="Porte/Cabina405" unique_id=352596750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0.02)
+collision_mask = 0
+size = Vector3(0.18, 0.07, 0.01)
+material = ExtResource("9_55tkl")
+
+[node name="Interazione" type="Area3D" parent="Porte/Cabina405" unique_id=1129880760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.45)
+script = ExtResource("10_e4c1l")
+locked = true
+locked_message = "Cabina 405. È chiusa a chiave. Dall'interno non arriva nessun rumore."
+
+[node name="Forma" type="CollisionShape3D" parent="Porte/Cabina405/Interazione" unique_id=1577769752]
+shape = SubResource("BoxShape3D_m4f8p")
+
+[node name="PortaStagna" type="MeshInstance3D" parent="Porte" unique_id=1925929750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -17.995)
+material_override = ExtResource("11_k1mc8")
+mesh = SubResource("QuadMesh_ccl3y")
+
+[node name="PortaStagnaArea" type="Area3D" parent="Porte" unique_id=1292319509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -17.5)
+script = ExtResource("10_e4c1l")
+locked = true
+locked_message = "La porta stagna è bloccata da un volantino arrugginito. Qualcuno l'ha chiusa dall'altra parte."
+
+[node name="Forma" type="CollisionShape3D" parent="Porte/PortaStagnaArea" unique_id=2078174640]
+shape = SubResource("BoxShape3D_yibv2")
+
+[node name="ScaleArea" type="Area3D" parent="Porte" unique_id=1178233062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.4)
+script = ExtResource("10_e4c1l")
+locked = true
+locked_message = "Le scale verso il ponte 5. Qualcosa di pesante blocca la porta dall'altra parte."
+
+[node name="Forma" type="CollisionShape3D" parent="Porte/ScaleArea" unique_id=835517907]
+shape = SubResource("BoxShape3D_ophyh")
+
+[node name="PortaScale" type="MeshInstance3D" parent="Porte" unique_id=1406139772]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1, -0.005)
+material_override = ExtResource("8_blf3p")
+mesh = SubResource("QuadMesh_c722r")
+
+[node name="Luci" type="Node3D" parent="." unique_id=777541877]
+
+[node name="Neon1" type="Node3D" parent="Luci" unique_id=1089714059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.48, -2.5)
+
+[node name="Plafoniera" type="CSGBox3D" parent="Luci/Neon1" unique_id=49171512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+collision_mask = 0
+size = Vector3(0.32, 0.06, 1.25)
+material = ExtResource("7_0p3af")
+
+[node name="Tubo" type="MeshInstance3D" parent="Luci/Neon1" unique_id=1472963793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+material_override = SubResource("ShaderMaterial_5x6ex")
+mesh = SubResource("BoxMesh_t140u")
+
+[node name="Luce" type="OmniLight3D" parent="Luci/Neon1" unique_id=535204027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+light_color = Color(0.82, 1, 0.88, 1)
+light_energy = 1.25
+light_volumetric_fog_energy = 1.5
+shadow_enabled = true
+shadow_bias = 0.05
+omni_range = 4.6
+omni_attenuation = 1.4
+
+[node name="Neon2" type="Node3D" parent="Luci" unique_id=1610990369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.48, -7.5)
+
+[node name="Plafoniera" type="CSGBox3D" parent="Luci/Neon2" unique_id=265929027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+collision_mask = 0
+size = Vector3(0.32, 0.06, 1.25)
+material = ExtResource("7_0p3af")
+
+[node name="Tubo" type="MeshInstance3D" parent="Luci/Neon2" unique_id=1990888981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+material_override = SubResource("ShaderMaterial_p7o3v")
+mesh = SubResource("BoxMesh_kpvvy")
+
+[node name="Luce" type="OmniLight3D" parent="Luci/Neon2" unique_id=1513391968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+light_color = Color(0.82, 1, 0.88, 1)
+light_energy = 1.25
+light_volumetric_fog_energy = 1.5
+shadow_enabled = true
+shadow_bias = 0.05
+omni_range = 4.6
+omni_attenuation = 1.4
+
+[node name="Tremolio" type="Node" parent="Luci/Neon2/Luce" unique_id=1846025759 node_paths=PackedStringArray("emissive_mesh")]
+script = ExtResource("13_hxtgf")
+emissive_mesh = NodePath("../../Tubo")
+
+[node name="Neon3" type="Node3D" parent="Luci" unique_id=834137726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.48, -12.5)
+
+[node name="Plafoniera" type="CSGBox3D" parent="Luci/Neon3" unique_id=1935612036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+collision_mask = 0
+size = Vector3(0.32, 0.06, 1.25)
+material = ExtResource("7_0p3af")
+
+[node name="Tubo" type="MeshInstance3D" parent="Luci/Neon3" unique_id=1263120093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+material_override = SubResource("ShaderMaterial_jsd1b")
+mesh = SubResource("BoxMesh_sye71")
+
+[node name="Luce" type="OmniLight3D" parent="Luci/Neon3" unique_id=706499946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+light_color = Color(0.82, 1, 0.88, 1)
+light_energy = 0.5
+light_volumetric_fog_energy = 1.5
+shadow_bias = 0.05
+omni_range = 4.6
+omni_attenuation = 1.4
+
+[node name="Tremolio" type="Node" parent="Luci/Neon3/Luce" unique_id=353117465 node_paths=PackedStringArray("emissive_mesh")]
+script = ExtResource("13_hxtgf")
+emissive_mesh = NodePath("../../Tubo")
+
+[node name="Lampeggiante" type="Node3D" parent="Luci" unique_id=88172542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, -17.65)
+script = ExtResource("14_ao2gf")
+
+[node name="Fascio0" type="SpotLight3D" parent="Luci/Lampeggiante" unique_id=666728191]
+transform = Transform3D(1, 0, 0, 0, 0.9781476, 0.2079117, 0, -0.2079117, 0.9781476, 0, 0, 0)
+light_color = Color(1, 0.12, 0.05, 1)
+light_energy = 6.0
+light_volumetric_fog_energy = 3.0
+shadow_enabled = true
+spot_range = 9.0
+spot_angle = 28.0
+
+[node name="Fascio1" type="SpotLight3D" parent="Luci/Lampeggiante" unique_id=1661959915]
+transform = Transform3D(-1, 1.8176218e-08, -8.551238e-08, 0, 0.9781476, 0.2079117, 8.742278e-08, 0.2079117, -0.9781476, 0, 0, 0)
+light_color = Color(1, 0.12, 0.05, 1)
+light_energy = 6.0
+light_volumetric_fog_energy = 3.0
+spot_range = 9.0
+spot_angle = 28.0
+
+[node name="LampeggianteCorpo" type="CSGCylinder3D" parent="Luci" unique_id=1891813578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, -17.65)
+radius = 0.09
+height = 0.16
+material = ExtResource("15_r3s51")
+
+[node name="BagliorRosso" type="OmniLight3D" parent="Luci" unique_id=727735682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, -17.4)
+light_color = Color(1, 0.1, 0.05, 1)
+light_energy = 0.6
+light_volumetric_fog_energy = 1.5
+shadow_bias = 0.05
+omni_range = 4.0
+omni_attenuation = 1.4
+
+[node name="Oggetti" type="Node3D" parent="." unique_id=1216837153]
+
+[node name="Valigia" type="CSGBox3D" parent="Oggetti" unique_id=706594754]
+transform = Transform3D(0.92050487, 0, 0.39073113, 0, 1, 0, -0.39073113, 0, 0.92050487, 0.5, 0.13, -9.2)
+use_collision = true
+collision_mask = 0
+size = Vector3(0.7, 0.26, 0.45)
+material = ExtResource("16_mtu2p")
+
+[node name="ManigliaValigia" type="CSGBox3D" parent="Oggetti" unique_id=2102494896]
+transform = Transform3D(0.92050487, 0, 0.39073113, 0, 1, 0, -0.39073113, 0, 0.92050487, 0.45, 0.28, -9)
+collision_mask = 0
+size = Vector3(0.2, 0.04, 0.04)
+material = ExtResource("9_55tkl")
+
+[node name="Pozza" type="MeshInstance3D" parent="Oggetti" unique_id=1750851340]
+transform = Transform3D(1.2, 0, 0, 0, 1, 0, 0, 0, 0.8, -0.3, 0.004, -10.4)
+material_override = ExtResource("17_vsscg")
+mesh = SubResource("CylinderMesh_00c1f")
+
+[node name="Estintore" type="CSGCylinder3D" parent="Oggetti" unique_id=1361131157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.35, -5.4)
+radius = 0.08
+height = 0.6
+material = ExtResource("18_mrd04")
+
+[node name="FoglioA" type="CSGBox3D" parent="Oggetti" unique_id=1273755238]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -0.6, 0.003, -6.3)
+collision_mask = 0
+size = Vector3(0.21, 0.004, 0.3)
+material = ExtResource("19_pwh2x")
+
+[node name="FoglioB" type="CSGBox3D" parent="Oggetti" unique_id=1144226410]
+transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, -0.4, 0.003, -6.7)
+collision_mask = 0
+size = Vector3(0.21, 0.004, 0.3)
+material = ExtResource("19_pwh2x")
+
+[node name="Rullino" type="Area3D" parent="Oggetti" unique_id=1113649283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.3, -8.8)
+script = ExtResource("20_2imr3")
+item_id = "rullino_1"
+item_name = "Rullino fotografico (24 pose)"
+description = "Era nella valigia aperta. Qualcuno è scappato in fretta."
+
+[node name="Forma" type="CollisionShape3D" parent="Oggetti/Rullino" unique_id=1744425165]
+shape = SubResource("BoxShape3D_w8a4e")
+
+[node name="Modello" type="CSGBox3D" parent="Oggetti/Rullino" unique_id=1179805672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24, 0)
+collision_mask = 0
+size = Vector3(0.05, 0.06, 0.05)
+material = ExtResource("9_55tkl")
+
+[node name="Foglio" type="Area3D" parent="Oggetti" unique_id=843558599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.3, -6.5)
+script = ExtResource("20_2imr3")
+description = "Un volantino bagnato: \"CONFRATERNITA DEL FONDALE – Pellegrinaggio d'ottobre. La Madre attende sotto le acque.\""
+collectable = false
+
+[node name="Forma" type="CollisionShape3D" parent="Oggetti/Foglio" unique_id=1513892846]
+shape = SubResource("BoxShape3D_ek6hb")
+
+[node name="Elena" type="CharacterBody3D" parent="." unique_id=1627139215 instance=ExtResource("21_nv4mi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -1.5)
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("22_yoqb7")
+
+[node name="Fedele" type="CharacterBody3D" parent="." unique_id=1131533765 instance=ExtResource("23_tgecd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, -15.5)
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("24_xojt5")
+
+[node name="Arrivi" type="Node3D" parent="." unique_id=1861738659]
+
+[node name="Arrivo_Default" type="Marker3D" parent="Arrivi" unique_id=181946971]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.4, 0, -1.5)
+
+[node name="Arrivo_DaCabina" type="Marker3D" parent="Arrivi" unique_id=2004457289]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.55, 0, -1.5)
+
+[node name="Telecamere" type="Node3D" parent="." unique_id=688982964]
+
+[node name="CamIngresso" type="Camera3D" parent="Telecamere" unique_id=71300791]
+transform = Transform3D(0.971346, -0.07122912, 0.22674508, 0, 0.95403415, 0.29969785, -0.23766978, -0.2911103, 0.92669725, 0.9, 2.12, -0.3)
+fov = 66.0
+far = 40.0
+
+[node name="CamCentro" type="Camera3D" parent="Telecamere" unique_id=1974963575]
+transform = Transform3D(-0.9751329, 0.0604819, -0.21320844, 0, 0.9620405, 0.2729068, 0.22162107, 0.2661204, -0.9381173, -0.95, 2.1, -12.7)
+fov = 62.0
+far = 40.0
+
+[node name="CamFondo" type="Camera3D" parent="Telecamere" unique_id=701506705]
+transform = Transform3D(0.9908302, -0.023955148, 0.13297267, 0, 0.98415744, 0.17729686, -0.13511321, -0.17567109, 0.9751329, 0.95, 2.1, -7.7)
+fov = 58.0
+far = 40.0
+
+[node name="ZonaIngresso" type="Area3D" parent="Telecamere" unique_id=1274097984 node_paths=PackedStringArray("camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -3)
+script = ExtResource("25_wf4bx")
+camera = NodePath("../CamIngresso")
+
+[node name="Forma" type="CollisionShape3D" parent="Telecamere/ZonaIngresso" unique_id=2042143908]
+shape = SubResource("BoxShape3D_a3q00")
+
+[node name="ZonaCentro" type="Area3D" parent="Telecamere" unique_id=1075079350 node_paths=PackedStringArray("camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -9)
+script = ExtResource("25_wf4bx")
+camera = NodePath("../CamCentro")
+
+[node name="Forma" type="CollisionShape3D" parent="Telecamere/ZonaCentro" unique_id=788078646]
+shape = SubResource("BoxShape3D_b48t2")
+
+[node name="ZonaFondo" type="Area3D" parent="Telecamere" unique_id=856698553 node_paths=PackedStringArray("camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -15.1)
+script = ExtResource("25_wf4bx")
+camera = NodePath("../CamFondo")
+
+[node name="Forma" type="CollisionShape3D" parent="Telecamere/ZonaFondo" unique_id=85987451]
+shape = SubResource("BoxShape3D_rl6bq")

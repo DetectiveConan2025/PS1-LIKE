@@ -1,0 +1,332 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/room.gd" id="1_44gsv"]
+[ext_resource type="Environment" path="res://assets/ambiente_nave.tres" id="2_tq4qe"]
+[ext_resource type="Material" path="res://assets/materials/pavimento_linoleum.tres" id="3_guh7m"]
+[ext_resource type="Material" path="res://assets/materials/soffitto_pannelli.tres" id="4_rcco1"]
+[ext_resource type="Material" path="res://assets/materials/legno_cabina.tres" id="5_ovxxq"]
+[ext_resource type="Material" path="res://assets/materials/parete_bianco_sporco.tres" id="6_k7snh"]
+[ext_resource type="Material" path="res://assets/materials/ottone.tres" id="7_5wxbo"]
+[ext_resource type="Material" path="res://assets/materials/vetro_oblo.tres" id="8_6bq0n"]
+[ext_resource type="Material" path="res://assets/materials/materasso.tres" id="9_1orht"]
+[ext_resource type="Material" path="res://assets/materials/coperta.tres" id="10_w4jtu"]
+[ext_resource type="Material" path="res://assets/materials/tubi.tres" id="11_bh5l2"]
+[ext_resource type="PackedScene" path="res://assets/models/props/registratore.glb" id="12_xy3bf"]
+[ext_resource type="Script" path="res://scripts/world/psx_model.gd" id="13_rt20e"]
+[ext_resource type="Script" path="res://scripts/world/pickup.gd" id="14_fblwg"]
+[ext_resource type="Material" path="res://assets/materials/valigia.tres" id="15_mpi6q"]
+[ext_resource type="Material" path="res://assets/materials/porta_cabina.tres" id="16_iq4o7"]
+[ext_resource type="Script" path="res://scripts/world/door.gd" id="17_ob5p1"]
+[ext_resource type="Script" path="res://scripts/world/flicker_light.gd" id="18_or7pt"]
+[ext_resource type="Material" path="res://assets/materials/carta.tres" id="19_jvtpp"]
+[ext_resource type="PackedScene" path="res://scenes/actors/elena.tscn" id="20_cld31"]
+[ext_resource type="Script" path="res://scripts/actors/player.gd" id="21_wm0tm"]
+[ext_resource type="Script" path="res://scripts/world/fixed_camera_zone.gd" id="22_allsa"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hdw4x"]
+top_radius = 0.25
+bottom_radius = 0.25
+height = 0.01
+radial_segments = 10
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ehshc"]
+size = Vector3(1, 1, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7dm2w"]
+size = Vector3(0.5, 0.6, 0.6)
+
+[sub_resource type="QuadMesh" id="QuadMesh_8xnm5"]
+size = Vector2(0.9, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hjok1"]
+size = Vector3(1, 2, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x122j"]
+size = Vector3(3, 2.2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_djiq6"]
+size = Vector3(3, 2.2, 2)
+
+[node name="P4CabinaElena" type="Node3D" unique_id=1240947178 node_paths=PackedStringArray("default_camera")]
+script = ExtResource("1_44gsv")
+default_camera = NodePath("Telecamere/CamAngoloPorta")
+
+[node name="Ambiente" type="WorldEnvironment" parent="." unique_id=257019452]
+environment = ExtResource("2_tq4qe")
+
+[node name="Geometria" type="Node3D" parent="." unique_id=1916327829]
+
+[node name="Pavimento" type="CSGBox3D" parent="Geometria" unique_id=226970970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -2)
+use_collision = true
+collision_mask = 0
+size = Vector3(3.4, 0.2, 4.4)
+material = ExtResource("3_guh7m")
+
+[node name="Soffitto" type="CSGBox3D" parent="Geometria" unique_id=1725074155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, -2)
+use_collision = true
+collision_mask = 0
+size = Vector3(3.4, 0.2, 4.4)
+material = ExtResource("4_rcco1")
+
+[node name="PareteSinistra" type="CSGBox3D" parent="Geometria" unique_id=1190490431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.15, -2)
+use_collision = true
+collision_mask = 0
+size = Vector3(0.2, 2.3, 4.4)
+material = ExtResource("5_ovxxq")
+
+[node name="PareteDestra" type="CSGBox3D" parent="Geometria" unique_id=219175497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.15, -2)
+use_collision = true
+collision_mask = 0
+size = Vector3(0.2, 2.3, 4.4)
+material = ExtResource("5_ovxxq")
+
+[node name="PareteIngresso" type="CSGBox3D" parent="Geometria" unique_id=1457929496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.1)
+use_collision = true
+collision_mask = 0
+size = Vector3(3, 2.3, 0.2)
+material = ExtResource("6_k7snh")
+
+[node name="PareteOblo" type="CSGCombiner3D" parent="Geometria" unique_id=1848997737]
+use_collision = true
+
+[node name="Muro" type="CSGBox3D" parent="Geometria/PareteOblo" unique_id=1854734125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -4.1)
+size = Vector3(3, 2.3, 0.2)
+material = ExtResource("6_k7snh")
+
+[node name="Foro" type="CSGCylinder3D" parent="Geometria/PareteOblo" unique_id=1464056853]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.4, 1.45, -4.1)
+operation = 2
+radius = 0.24
+height = 0.5
+sides = 10
+
+[node name="CornicePorto" type="CSGTorus3D" parent="Geometria" unique_id=1407604024]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.4, 1.45, -3.99)
+inner_radius = 0.23
+outer_radius = 0.31
+sides = 10
+ring_sides = 4
+material = ExtResource("7_5wxbo")
+
+[node name="Vetro" type="MeshInstance3D" parent="Geometria" unique_id=881731257]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.4, 1.45, -4.15)
+material_override = ExtResource("8_6bq0n")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_hdw4x")
+
+[node name="LettoCastello" type="Node3D" parent="." unique_id=454934911]
+
+[node name="Base" type="CSGBox3D" parent="LettoCastello" unique_id=1884595877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.2, -1.6)
+use_collision = true
+collision_mask = 0
+size = Vector3(0.9, 0.4, 2)
+material = ExtResource("5_ovxxq")
+
+[node name="Materasso" type="CSGBox3D" parent="LettoCastello" unique_id=69196615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.47, -1.6)
+collision_mask = 0
+size = Vector3(0.82, 0.14, 1.9)
+material = ExtResource("9_1orht")
+
+[node name="Coperta" type="CSGBox3D" parent="LettoCastello" unique_id=214479467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.98, 0.56, -1.95)
+collision_mask = 0
+size = Vector3(0.86, 0.06, 1.2)
+material = ExtResource("10_w4jtu")
+
+[node name="Cuscino" type="CSGBox3D" parent="LettoCastello" unique_id=1188713721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.6, -0.85)
+collision_mask = 0
+size = Vector3(0.5, 0.1, 0.32)
+material = ExtResource("9_1orht")
+
+[node name="Superiore" type="CSGBox3D" parent="LettoCastello" unique_id=1196642955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.35, -1.6)
+use_collision = true
+collision_mask = 0
+size = Vector3(0.9, 0.12, 2)
+material = ExtResource("5_ovxxq")
+
+[node name="MaterassoSup" type="CSGBox3D" parent="LettoCastello" unique_id=2061286455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.47, -1.6)
+collision_mask = 0
+size = Vector3(0.82, 0.12, 1.9)
+material = ExtResource("9_1orht")
+
+[node name="Montante1" type="CSGBox3D" parent="LettoCastello" unique_id=459796677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58, 0.85, -0.62)
+use_collision = true
+collision_mask = 0
+size = Vector3(0.06, 1.7, 0.06)
+material = ExtResource("11_bh5l2")
+
+[node name="Montante2" type="CSGBox3D" parent="LettoCastello" unique_id=165281067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58, 0.85, -2.58)
+use_collision = true
+collision_mask = 0
+size = Vector3(0.06, 1.7, 0.06)
+material = ExtResource("11_bh5l2")
+
+[node name="Tavolino" type="Node3D" parent="." unique_id=1147810989]
+
+[node name="Piano" type="CSGBox3D" parent="Tavolino" unique_id=1070953915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.72, -3.65)
+use_collision = true
+collision_mask = 0
+size = Vector3(1.1, 0.05, 0.6)
+material = ExtResource("5_ovxxq")
+
+[node name="Gamba" type="CSGBox3D" parent="Tavolino" unique_id=392865818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.36, -3.75)
+use_collision = true
+collision_mask = 0
+size = Vector3(0.08, 0.72, 0.08)
+material = ExtResource("11_bh5l2")
+
+[node name="Registratore" type="Node3D" parent="Tavolino" unique_id=654106462]
+transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, 0.6, 0.745, -3.6)
+
+[node name="Mesh" type="Node3D" parent="Tavolino/Registratore" unique_id=806249794 instance=ExtResource("12_xy3bf")]
+transform = Transform3D(0.10070095, 0, 0, 0, 0.10070095, 0, 0, 0, 0.10070095, 4.5070854e-05, 0.07013457, 0.0002318757)
+
+[node name="StilePSX" type="Node" parent="Tavolino/Registratore" unique_id=823331420]
+script = ExtResource("13_rt20e")
+
+[node name="RegistratoreArea" type="Area3D" parent="Tavolino" unique_id=491733261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.9, -3.2)
+script = ExtResource("14_fblwg")
+description = "Il mio registratore a cassette. Potrei incidere un nastro con quello che ho visto finora...
+(Il salvataggio arriverà in M2.)"
+collectable = false
+
+[node name="Forma" type="CollisionShape3D" parent="Tavolino/RegistratoreArea" unique_id=306897868]
+shape = SubResource("BoxShape3D_ehshc")
+
+[node name="Coltello" type="Area3D" parent="Tavolino" unique_id=1567347429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.9, -3.5)
+script = ExtResource("14_fblwg")
+item_id = "coltello_sub"
+item_name = "Coltello da sub"
+description = "Il coltello che porto sempre con me nei servizi in mare. Meglio di niente."
+
+[node name="Forma" type="CollisionShape3D" parent="Tavolino/Coltello" unique_id=1879518030]
+shape = SubResource("BoxShape3D_7dm2w")
+
+[node name="Modello" type="CSGBox3D" parent="Tavolino/Coltello" unique_id=1471896972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+collision_mask = 0
+size = Vector3(0.24, 0.02, 0.04)
+material = ExtResource("11_bh5l2")
+
+[node name="ValigiaElena" type="CSGBox3D" parent="." unique_id=936062750]
+transform = Transform3D(0.9781476, 0, -0.2079117, 0, 1, 0, 0.2079117, 0, 0.9781476, 0.6, 0.12, -1.2)
+use_collision = true
+collision_mask = 0
+size = Vector3(0.6, 0.24, 0.42)
+material = ExtResource("15_mpi6q")
+
+[node name="Porta" type="Node3D" parent="." unique_id=1469706901]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.9, 0, -0.005)
+
+[node name="Anta" type="MeshInstance3D" parent="Porta" unique_id=792889715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = ExtResource("16_iq4o7")
+mesh = SubResource("QuadMesh_8xnm5")
+
+[node name="Interazione" type="Area3D" parent="Porta" unique_id=1899185303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.45)
+script = ExtResource("17_ob5p1")
+target_scene = "res://scenes/rooms/p4_corridoio_cabine.tscn"
+target_spawn = "Arrivo_DaCabina"
+
+[node name="Forma" type="CollisionShape3D" parent="Porta/Interazione" unique_id=1506969190]
+shape = SubResource("BoxShape3D_hjok1")
+
+[node name="Luci" type="Node3D" parent="." unique_id=1106206078]
+
+[node name="LunaOblo" type="SpotLight3D" parent="Luci" unique_id=1919141432]
+transform = Transform3D(-0.9520285, -0.16605154, 0.25703803, 0, 0.83996814, 0.5426357, -0.30600926, 0.51660466, -0.7996736, 0.6, 1.9, -4.6)
+light_color = Color(0.45, 0.6, 1, 1)
+light_energy = 5.0
+light_volumetric_fog_energy = 4.0
+shadow_enabled = true
+spot_range = 7.0
+spot_angle = 22.0
+
+[node name="LampadaComodino" type="OmniLight3D" parent="Luci" unique_id=1024558294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.05, -3.55)
+light_color = Color(1, 0.7, 0.4, 1)
+light_energy = 1.4
+light_volumetric_fog_energy = 1.5
+shadow_enabled = true
+shadow_bias = 0.05
+omni_range = 3.6
+omni_attenuation = 1.4
+
+[node name="Tremolio" type="Node" parent="Luci/LampadaComodino" unique_id=24524571]
+script = ExtResource("18_or7pt")
+flicker_chance = 0.015
+
+[node name="Paralume" type="CSGCylinder3D" parent="Luci" unique_id=1398000239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.88, -3.55)
+radius = 0.09
+height = 0.14
+material = ExtResource("19_jvtpp")
+
+[node name="Riempimento" type="OmniLight3D" parent="Luci" unique_id=735419273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 2, -1)
+light_color = Color(0.5, 0.6, 0.6, 1)
+light_energy = 0.25
+light_volumetric_fog_energy = 1.5
+shadow_bias = 0.05
+omni_range = 4.0
+omni_attenuation = 1.4
+
+[node name="Elena" type="CharacterBody3D" parent="." unique_id=1627139215 instance=ExtResource("20_cld31")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.8)
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("21_wm0tm")
+
+[node name="Arrivi" type="Node3D" parent="." unique_id=759610868]
+
+[node name="Arrivo_Default" type="Marker3D" parent="Arrivi" unique_id=1784277582]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.1, 0, -2)
+
+[node name="Arrivo_DaCorridoio" type="Marker3D" parent="Arrivi" unique_id=501530851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, -0.7)
+
+[node name="Telecamere" type="Node3D" parent="." unique_id=268197706]
+
+[node name="CamAngoloPorta" type="Camera3D" parent="Telecamere" unique_id=498201470]
+transform = Transform3D(0.8032013, -0.29848158, 0.5155351, 0, 0.86541617, 0.50105375, -0.5957077, -0.40244704, 0.6951034, 1.38, 2.18, -0.2)
+fov = 66.0
+far = 40.0
+
+[node name="CamOblo" type="Camera3D" parent="Telecamere" unique_id=904241303]
+transform = Transform3D(-0.8471906, -0.210193, 0.4879416, 0, 0.9184107, 0.39562827, -0.5312891, 0.33517256, -0.77806896, 1.35, 2.1, -3.85)
+fov = 64.0
+far = 40.0
+
+[node name="ZonaPorta" type="Area3D" parent="Telecamere" unique_id=1170463131 node_paths=PackedStringArray("camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -1)
+script = ExtResource("22_allsa")
+camera = NodePath("../CamAngoloPorta")
+
+[node name="Forma" type="CollisionShape3D" parent="Telecamere/ZonaPorta" unique_id=38730733]
+shape = SubResource("BoxShape3D_x122j")
+
+[node name="ZonaOblo" type="Area3D" parent="Telecamere" unique_id=1429364860 node_paths=PackedStringArray("camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -3)
+script = ExtResource("22_allsa")
+camera = NodePath("../CamOblo")
+
+[node name="Forma" type="CollisionShape3D" parent="Telecamere/ZonaOblo" unique_id=1465848217]
+shape = SubResource("BoxShape3D_djiq6")

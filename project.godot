@@ -12,6 +12,7 @@ config_version=5
 
 config/name="Santa Brigida"
 config/description="Survival horror in stile PS1 rimasterizzato"
+run/main_scene="res://scenes/rooms/p4_cabina_elena.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -21,6 +22,9 @@ InputSetup="*res://scripts/autoload/input_setup.gd"
 GameState="*res://scripts/autoload/game_state.gd"
 CameraManager="*res://scripts/autoload/camera_manager.gd"
 RoomLoader="*res://scripts/autoload/room_loader.gd"
+Sfx="*res://scripts/autoload/sfx.gd"
+MessageBox="*res://scripts/autoload/message_box.gd"
+DebugTools="*res://scripts/autoload/debug_tools.gd"
 PsxPost="*res://scenes/ui/psx_post.tscn"
 
 [display]
