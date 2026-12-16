@@ -35,11 +35,10 @@ func change_room(scene_path: String, spawn_point: String) -> void:
 	t.tween_property(_rect, "modulate:a", 1.0, fade_time)
 	await t.finished
 
-	ResourceLoader.load_threaded_request(scene_path)
 	var start: int = Time.get_ticks_msec()
-	while ResourceLoader.load_threaded_get_status(scene_path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-		await get_tree().process_frame
-	var packed := ResourceLoader.load_threaded_get(scene_path) as PackedScene
+	# Caricamento sincrono: le stanze sono piccole e il nero copre l'attesa.
+	# (Il caricamento in thread dava avvisi sui materiali shader in Godot 4.7.)
+	var packed := load(scene_path) as PackedScene
 	var elapsed: float = (Time.get_ticks_msec() - start) / 1000.0
 	if elapsed < door_time:
 		await get_tree().create_timer(door_time - elapsed, true).timeout

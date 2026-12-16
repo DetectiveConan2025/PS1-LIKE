@@ -6,6 +6,7 @@ extends Node
 ##   --frames=<n>    frame da attendere prima dello scatto (default 30)
 ##   --aim           Elena mira (mostra il laser)
 ##   --pos=x,y,z     sposta Elena
+##   --door=<nodo>   usa quella porta (prova il cambio stanza) prima dello scatto
 
 var _args: Dictionary = {}
 
@@ -36,6 +37,12 @@ func _take_shot() -> void:
 		Input.action_press("mira")
 	for i: int in frames:
 		await get_tree().process_frame
+	if _args.has("door") and scene:
+		var door := scene.get_node_or_null(_args["door"] as String)
+		if door and door.has_method("interact"):
+			door.interact(null)
+			await get_tree().create_timer(3.0, true).timeout
+			scene = get_tree().current_scene
 	if _args.has("cam") and scene:
 		var cam := scene.find_child(_args["cam"], true, false) as Camera3D
 		if cam:

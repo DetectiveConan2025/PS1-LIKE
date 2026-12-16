@@ -24,6 +24,9 @@ signal died
 @export var shot_range: float = 30.0
 @export var ammo: int = 12
 
+## Animazioni del personaggio (idle, camminata, corsa...).
+@export var animations: AnimationLibrary
+
 @export_group("Salute")
 @export var max_hp: int = 100
 
@@ -55,6 +58,7 @@ func _ready() -> void:
 	laser.visible = false
 	laser_dot.visible = false
 	PsxUtil.apply_psx_to_model(model)
+	PsxUtil.install_animations(anim, animations)
 
 
 func _physics_process(delta: float) -> void:
@@ -286,6 +290,8 @@ func _update_animation() -> void:
 	elif horizontal > 0.1:
 		wanted = "camminata"
 	var real := PsxUtil.find_animation(anim, wanted)
+	if real == "":
+		real = PsxUtil.find_animation(anim, "idle")
 	if real != "" and anim.current_animation != real:
 		anim.play(real, 0.15)
 

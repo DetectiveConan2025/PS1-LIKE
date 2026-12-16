@@ -364,6 +364,8 @@ func _build_player() -> Node:
 	cs.position.y = 0.825
 	_add(p, cs, "Collisione")
 	var model := _character_model(p, "res://assets/models/characters/elena.glb", 1.66, Color(0.35, 0.42, 0.28))
+	if ResourceLoader.exists("res://assets/models/characters/elena_animazioni.res"):
+		p.set("animations", load("res://assets/models/characters/elena_animazioni.res"))
 	var muzzle := Marker3D.new()
 	muzzle.position = Vector3(0.12, 1.28, -0.4)
 	_add(model, muzzle, "Canna")
@@ -428,6 +430,8 @@ func _build_fedele() -> Node:
 	cs.position.y = 0.875
 	_add(e, cs, "Collisione")
 	_character_model(e, "res://assets/models/characters/fedele.glb", 1.78, Color(0.4, 0.05, 0.05))
+	if ResourceLoader.exists("res://assets/models/characters/fedele_animazioni.res"):
+		e.set("animations", load("res://assets/models/characters/fedele_animazioni.res"))
 	_hitbox(e, "HitTesta", "testa", 2.5, Vector3(0, 1.6, 0), Vector3(0.32, 0.32, 0.32))
 	_hitbox(e, "HitCorpo", "corpo", 1.0, Vector3(0, 1.1, 0), Vector3(0.55, 0.62, 0.38))
 	_hitbox(e, "HitGambe", "gambe", 0.7, Vector3(0, 0.42, 0), Vector3(0.5, 0.84, 0.34))
@@ -464,6 +468,8 @@ func _room_root(name: String) -> Node3D:
 	var we := WorldEnvironment.new()
 	we.environment = load("res://assets/ambiente_nave.tres")
 	_add(r, we, "Ambiente")
+	if ResourceLoader.exists("res://assets/audio/sfx/ambiente_nave.mp3"):
+		r.set("ambience", load("res://assets/audio/sfx/ambiente_nave.mp3"))
 	return r
 
 

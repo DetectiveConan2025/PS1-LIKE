@@ -22,7 +22,12 @@ func _ready() -> void:
 		CameraManager.activate(default_camera)
 	if ambience:
 		var a := AudioStreamPlayer.new()
-		a.stream = ambience
+		var stream := ambience.duplicate() as AudioStream
+		if stream is AudioStreamMP3:
+			(stream as AudioStreamMP3).loop = true
+		elif stream is AudioStreamOggVorbis:
+			(stream as AudioStreamOggVorbis).loop = true
+		a.stream = stream
 		a.autoplay = true
 		a.volume_db = -8.0
 		add_child(a)

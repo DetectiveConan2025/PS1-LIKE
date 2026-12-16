@@ -1,75 +1,77 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/actors/player.gd" id="1_xkxf3"]
-[ext_resource type="PackedScene" path="res://assets/models/characters/elena.glb" id="2_p0pjc"]
-[ext_resource type="Material" path="res://assets/materials/laser.tres" id="3_bqp2v"]
+[ext_resource type="Script" path="res://scripts/actors/player.gd" id="1_p0pjc"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/characters/elena_animazioni.res" id="2_bqp2v"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/elena.glb" id="3_6auyb"]
+[ext_resource type="Material" path="res://assets/materials/laser.tres" id="4_6ss40"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6auyb"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dn5qe"]
 radius = 0.28
 height = 1.65
 
-[sub_resource type="BoxMesh" id="BoxMesh_6ss40"]
+[sub_resource type="BoxMesh" id="BoxMesh_j7tq6"]
 size = Vector3(0.022, 0.022, 1)
 
-[sub_resource type="SphereMesh" id="SphereMesh_dn5qe"]
+[sub_resource type="SphereMesh" id="SphereMesh_rxy0m"]
 radius = 0.04
 height = 0.08
 radial_segments = 6
 rings = 3
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_j7tq6"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_otwxl"]
 radius = 0.75
 
-[sub_resource type="Gradient" id="Gradient_rxy0m"]
+[sub_resource type="Gradient" id="Gradient_fuyam"]
 colors = PackedColorArray(0, 0, 0, 0.75, 0, 0, 0, 0)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_otwxl"]
-gradient = SubResource("Gradient_rxy0m")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gtsli"]
+gradient = SubResource("Gradient_fuyam")
 width = 32
 height = 32
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
-[node name="Elena" type="CharacterBody3D" unique_id=1627139215]
+[node name="Elena" type="CharacterBody3D" unique_id=1070347444]
 collision_layer = 2
 collision_mask = 5
-script = ExtResource("1_xkxf3")
+script = ExtResource("1_p0pjc")
+animations = ExtResource("2_bqp2v")
 
-[node name="Collisione" type="CollisionShape3D" parent="." unique_id=1998888912]
+[node name="Collisione" type="CollisionShape3D" parent="." unique_id=2109846758]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
-shape = SubResource("CapsuleShape3D_6auyb")
+shape = SubResource("CapsuleShape3D_dn5qe")
 
-[node name="Modello" type="Node3D" parent="." unique_id=1308231952]
+[node name="Modello" type="Node3D" parent="." unique_id=572090289]
 
-[node name="Mesh" type="Node3D" parent="Modello" unique_id=756686497 instance=ExtResource("2_p0pjc")]
-transform = Transform3D(-0.9764705, 0, -8.536576e-08, 0, 0.9764705, 0, 8.536576e-08, 0, -0.9764705, 0, 0, 0)
+[node name="Mesh" type="Node3D" parent="Modello" unique_id=1044486798 instance=ExtResource("3_6auyb")]
+transform = Transform3D(-0.9764706, 0, -8.536577e-08, 0, 0.9764706, 0, 8.536577e-08, 0, -0.9764706, -2.9101091e-08, -5.773517e-08, 2.5440982e-15)
 
-[node name="Canna" type="Marker3D" parent="Modello" unique_id=970672696]
+[node name="Canna" type="Marker3D" parent="Modello" unique_id=1101640884]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 1.28, -0.4)
 
-[node name="Laser" type="MeshInstance3D" parent="Modello/Canna" unique_id=534565274]
-material_override = ExtResource("3_bqp2v")
+[node name="Laser" type="MeshInstance3D" parent="Modello/Canna" unique_id=2064285765]
+material_override = ExtResource("4_6ss40")
 cast_shadow = 0
-mesh = SubResource("BoxMesh_6ss40")
+mesh = SubResource("BoxMesh_j7tq6")
 
-[node name="PuntoLaser" type="MeshInstance3D" parent="." unique_id=2084950440]
+[node name="PuntoLaser" type="MeshInstance3D" parent="." unique_id=480745536]
 top_level = true
-material_override = ExtResource("3_bqp2v")
+material_override = ExtResource("4_6ss40")
 cast_shadow = 0
-mesh = SubResource("SphereMesh_dn5qe")
+mesh = SubResource("SphereMesh_rxy0m")
 
-[node name="AreaInterazione" type="Area3D" parent="." unique_id=1922656260]
+[node name="AreaInterazione" type="Area3D" parent="." unique_id=1241871636]
 collision_layer = 0
 collision_mask = 16
 monitorable = false
 
-[node name="Forma" type="CollisionShape3D" parent="AreaInterazione" unique_id=422947517]
+[node name="Forma" type="CollisionShape3D" parent="AreaInterazione" unique_id=1075747030]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -0.45)
-shape = SubResource("SphereShape3D_j7tq6")
+shape = SubResource("SphereShape3D_otwxl")
 
-[node name="OmbraBlob" type="Decal" parent="." unique_id=550270281]
+[node name="OmbraBlob" type="Decal" parent="." unique_id=132958834]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 size = Vector3(0.8, 0.6, 0.8)
-texture_albedo = SubResource("GradientTexture2D_otwxl")
+texture_albedo = SubResource("GradientTexture2D_gtsli")
 cull_mask = 1

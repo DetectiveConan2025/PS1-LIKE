@@ -15,6 +15,9 @@ enum State { IDLE, CHASE, ATTACK, STAGGER, DEAD }
 @export var stagger_time: float = 0.45
 @export var leg_slow_factor: float = 0.45
 @export var leg_slow_time: float = 4.0
+## Animazioni del personaggio (idle, camminata, corsa...).
+@export var animations: AnimationLibrary
+
 @export var gravity: float = 18.0
 
 var hp: int = 60
@@ -31,6 +34,7 @@ func _ready() -> void:
 	add_to_group("nemici")
 	hp = max_hp
 	PsxUtil.apply_psx_to_model(model)
+	PsxUtil.install_animations(anim, animations)
 
 
 func _physics_process(delta: float) -> void:

@@ -52,6 +52,8 @@ static func find_animation(anim: AnimationPlayer, logical: String) -> String:
 		"attacco": ["attack", "punch", "attacco", "swing"],
 		"morte": ["death", "die", "dying", "morte"],
 	}
+	if anim.has_animation(logical):
+		return logical
 	var keys: Array = aliases.get(logical, [logical])
 	for name: StringName in anim.get_animation_list():
 		var low := String(name).to_lower()
@@ -59,3 +61,15 @@ static func find_animation(anim: AnimationPlayer, logical: String) -> String:
 			if low.contains(k):
 				return name
 	return ""
+
+
+## Sostituisce la libreria di animazioni del modello importato con quella
+## preparata da tools/build_anim_libraries.gd (idle, camminata, corsa...).
+static func install_animations(anim: AnimationPlayer, library: AnimationLibrary) -> void:
+	if anim == null or library == null:
+		return
+	if anim.has_animation_library(""):
+		anim.remove_animation_library("")
+	anim.add_animation_library("", library)
+	if library.has_animation("idle"):
+		anim.play("idle")
