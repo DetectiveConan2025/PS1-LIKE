@@ -46,15 +46,15 @@ def main() -> None:
     info = progetto / ".git" / "info"
     info.mkdir(parents=True, exist_ok=True)
     exclude = info / "exclude"
-    attuale = exclude.read_text() if exclude.exists() else ""
+    attuale = exclude.read_text(encoding="utf-8") if exclude.exists() else ""
     nuove = [e for e in ESCLUSIONI if e not in attuale.splitlines()]
     if nuove:
-        with exclude.open("a") as f:
+        with exclude.open("a", encoding="utf-8") as f:
             f.write("\n# Beckett: licenza commerciale, solo locale\n" + "\n".join(nuove) + "\n")
     attributes = info / "attributes"
     regola = "project.godot filter=nobeckett"
-    if regola not in (attributes.read_text() if attributes.exists() else ""):
-        with attributes.open("a") as f:
+    if regola not in (attributes.read_text(encoding="utf-8") if attributes.exists() else ""):
+        with attributes.open("a", encoding="utf-8") as f:
             f.write(regola + "\n")
     python = "python" if sys.platform.startswith("win") else "python3"
     subprocess.run(["git", "config", "filter.nobeckett.clean",
@@ -66,12 +66,12 @@ def main() -> None:
     print("esclusioni e filtro Git configurati")
 
     pg = progetto / "project.godot"
-    testo = pg.read_text()
+    testo = pg.read_text(encoding="utf-8")
     if "res://addons/beckett/plugin.cfg" not in testo:
         if "[editor_plugins]" in testo:
             print("ATTENZIONE: [editor_plugins] esiste già, abilita Beckett da Project Settings > Plugins")
         else:
-            pg.write_text(testo.rstrip("\n") + "\n\n[editor_plugins]\n\n" + PLUGIN_RIGA + "\n")
+            pg.write_text(testo.rstrip("\n") + "\n\n[editor_plugins]\n\n" + PLUGIN_RIGA + "\n", encoding="utf-8", newline="\n")
             print("plugin abilitato in project.godot")
     print("Fatto. Apri il progetto nell'editor di Godot per avviare il server Beckett.")
 

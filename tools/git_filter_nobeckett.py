@@ -47,5 +47,6 @@ def pulisci(testo: str) -> str:
 
 
 if __name__ == "__main__":
-    sys.stdout.reconfigure(newline="")
+    sys.stdin.reconfigure(encoding="utf-8", newline="")
+    sys.stdout.reconfigure(encoding="utf-8", newline="")
     sys.stdout.write(pulisci(sys.stdin.read()))
