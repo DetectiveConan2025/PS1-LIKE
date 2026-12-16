@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/psx_lit.gdshader" id="1_irkir"]
+[ext_resource type="Texture2D" path="res://assets/textures/env/pavimento_linoleum_verde.png" id="2_e0grf"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_irkir")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("2_e0grf")
+shader_parameter/use_texture = true
+shader_parameter/triplanar = true
+shader_parameter/triplanar_tile_meters = 2.0
+shader_parameter/uv_scale = null
+shader_parameter/snap_resolution = null
+shader_parameter/snap_strength = null
+shader_parameter/affine_strength = null
+shader_parameter/emission_color = null
+shader_parameter/emission_energy = null
+shader_parameter/roughness_value = null

@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/psx_lit.gdshader" id="1_wysy8"]
+[ext_resource type="Texture2D" path="res://assets/textures/env/metallo_ruggine.png" id="2_tiy17"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wysy8")
+shader_parameter/albedo_color = Color(0.7, 0.68, 0.62, 1)
+shader_parameter/albedo_texture = ExtResource("2_tiy17")
+shader_parameter/use_texture = true
+shader_parameter/triplanar = true
+shader_parameter/triplanar_tile_meters = 0.6
+shader_parameter/uv_scale = null
+shader_parameter/snap_resolution = null
+shader_parameter/snap_strength = null
+shader_parameter/affine_strength = null
+shader_parameter/emission_color = null
+shader_parameter/emission_energy = null
+shader_parameter/roughness_value = null

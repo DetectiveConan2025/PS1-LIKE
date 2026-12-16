@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/psx_lit.gdshader" id="1_3fa50"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_3fa50")
+shader_parameter/albedo_color = Color(0.9, 1, 0.92, 1)
+shader_parameter/use_texture = false
+shader_parameter/triplanar = null
+shader_parameter/triplanar_tile_meters = null
+shader_parameter/uv_scale = null
+shader_parameter/snap_resolution = null
+shader_parameter/snap_strength = null
+shader_parameter/affine_strength = null
+shader_parameter/emission_color = Color(0.85, 1, 0.9, 1)
+shader_parameter/emission_energy = 3.0
+shader_parameter/roughness_value = null
